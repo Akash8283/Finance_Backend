@@ -8,9 +8,13 @@ app.use(express.json())
 
 // routes
 const router = require('./routes/main.routes')
-app.use('/', router)
+app.use('/api', router)
 
 const errorHandler = require('./middlewares/error.middleware')
 app.use(errorHandler)
+
+app.get('/', (req, res) => {
+  res.send('Finance Backend API is running 🚀');
+})
 
 module.exports = app
